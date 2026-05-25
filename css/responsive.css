@@ -1,0 +1,245 @@
+@media (max-width: 1000px) {
+  .filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  body:has(.app-screen.mobile-menu-open) {
+    overflow: hidden;
+  }
+
+  .app-screen {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    box-shadow: 20px 0 44px rgba(20, 49, 63, 0.2);
+    gap: 16px;
+    max-width: 84vw;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 22px 18px;
+    position: fixed;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    width: 300px;
+  }
+
+  .sidebar-content {
+    gap: 18px;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  .sidebar nav {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .mobile-menu-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-open .sidebar-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .app-screen.sidebar-collapsed .sidebar {
+    padding: 22px 18px;
+    width: 300px;
+  }
+
+  .app-screen.sidebar-collapsed .sidebar-content {
+    opacity: 1;
+    visibility: visible;
+    width: 100%;
+  }
+
+  .content {
+    margin-left: 0;
+    min-width: 0;
+    overflow-x: hidden;
+    padding: 12px;
+  }
+
+  .app-screen.sidebar-collapsed .content {
+    margin-left: 0;
+  }
+
+  .filters,
+  .form-grid,
+  .profile-grid,
+  .queue-section {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    border-radius: 12px;
+    margin-bottom: 16px;
+    padding: 12px;
+  }
+
+  .app-screen.public-schedule-mode .topbar {
+    border-radius: 12px;
+    margin: 0 0 16px;
+  }
+
+  .topbar h1 {
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .section-header h2,
+  .appointments-toolbar h2,
+  .form-card h2 {
+    font-size: 20px;
+  }
+
+  .demo-banner,
+  .portfolio-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .demo-banner .btn,
+  .portfolio-actions,
+  .portfolio-actions .btn {
+    width: 100%;
+  }
+
+  .portfolio-actions {
+    flex-direction: column;
+  }
+
+  .about-demo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-credentials span {
+    border-radius: 8px;
+    width: 100%;
+  }
+
+  .table-container,
+  .profile-card,
+  .form-card,
+  .queue-column {
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  th,
+  td {
+    padding: 10px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .appointments-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .export-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: stretch;
+    width: 100%;
+  }
+
+  .export-actions .btn {
+    min-height: 42px;
+    padding: 10px;
+    width: 100%;
+  }
+
+  .appointments-table th,
+  .appointments-table td {
+    min-width: 136px;
+  }
+
+  .appointments-table th:first-child,
+  .appointments-table td:first-child {
+    min-width: 104px;
+    width: 104px;
+  }
+
+  .appointment-cell {
+    min-height: 68px;
+  }
+
+  .patients-tabs {
+    flex-wrap: nowrap;
+    margin-left: -12px;
+    margin-right: -12px;
+    overflow-x: auto;
+    padding: 0 12px;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  .profile-actions,
+  .modal-actions,
+  .reschedule-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .profile-actions .btn,
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  .reschedule-queue {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .reschedule-queue-list {
+    justify-content: flex-start;
+  }
+
+  .form-actions .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    border-radius: 12px;
+    padding: 22px;
+  }
+
+  .filter-menu,
+  .checkbox-group {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .export-actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sis Clínica Demo | Portfólio</title>
+    <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+    <div id="loadingScreen" class="loading-screen" aria-label="Carregando sistema">
+        <div class="loading">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <main id="loginScreen" class="login-screen">
+        <section class="login-card">
+            <div class="login-header">
+                <h1>Sis Clínica Demo</h1>
+                <p>Versão pública com dados fictícios para portfólio</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUser">Usuário</label>
+                    <input type="text" id="loginUser" placeholder="Digite o usuário" pattern="[A-Za-z0-9._-]{3,40}" maxlength="40" autocomplete="username" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" placeholder="Digite a senha" minlength="4" maxlength="128" autocomplete="current-password" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary">Entrar</button>
+                <button type="button" id="viewScheduleBtn" class="btn btn-secondary">Ver horários</button>
+                <p id="loginError" class="error-message"></p>
+            </form>
+
+            <div class="login-info">
+                <p><strong>Admin:</strong> admin / admin123</p>
+                <p><strong>Estagiário:</strong> estagiario / demo123</p>
+                <p><strong>Ver horários:</strong> acesso público sem login</p>
+            </div>
+        </section>
+    </main>
+
+    <main id="appScreen" class="app-screen hidden">
+        <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+        <aside class="sidebar">
+            <button id="sidebarToggleBtn" class="sidebar-toggle" type="button" aria-label="Fechar barra lateral" aria-expanded="true">&lt;</button>
+
+            <div class="sidebar-content">
+                <div>
+                    <h2>Sis Clínica</h2>
+                    <p>Demo pública</p>
+                </div>
+
+                <nav>
+                    <button class="menu-btn active" data-screen="dashboardSection">Visão Geral</button>
+                    <button class="menu-btn" data-screen="queueSection">Fila de Espera</button>
+                    <button class="menu-btn" data-screen="patientsSection">Pacientes</button>
+                    <button class="menu-btn" data-screen="appointmentsSection">Horários</button>
+                    <button class="menu-btn" data-screen="doctorsSection">Psicoterapeutas</button>
+                    <button class="menu-btn" data-screen="scheduleSection">Agendar Paciente</button>
+                    <button class="menu-btn" data-screen="registerSection">Cadastro</button>
+                    <button class="menu-btn" data-screen="archivesSection">Arquivos</button>
+                    <button class="menu-btn" data-screen="aboutDemoSection">Sobre a Demo</button>
+                </nav>
+
+                <div class="admin-tools" data-admin-only>
+                    <button id="exportLocalDataBtn" class="btn btn-secondary" type="button">Exportar dados locais</button>
+                    <button id="importBackupDataBtn" class="btn btn-secondary" type="button">Importar backup</button>
+                    <input type="file" id="importBackupDataInput" accept="application/json,.json" class="hidden" />
+                </div>
+
+                <button id="logoutBtn" class="btn btn-danger">Sair</button>
+            </div>
+        </aside>
+
+        <section class="content">
+            <header class="topbar">
+                <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div>
+                    <h1>Sis Clínica Demo</h1>
+                    <p>Versão pública com dados fictícios para portfólio.</p>
+                </div>
+            </header>
+
+            <div class="demo-banner">
+                <div>
+                    <strong>Ambiente de demonstração</strong>
+                    <span>Os dados desta versão são fictícios e ficam salvos somente no navegador.</span>
+                </div>
+                <button id="resetDemoDataBtn" class="btn btn-secondary" type="button">Resetar demo</button>
+            </div>
+
+            <section id="dashboardSection" class="screen-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Visão Geral</h2>
+                        <p>Resumo operacional da fila, agenda e acompanhamentos da demo.</p>
+                    </div>
+                </div>
+
+                <div id="dashboardStats" class="dashboard-grid"></div>
+
+                <div class="portfolio-panel">
+                    <div>
+                        <h3>Fluxo demonstrado</h3>
+                        <p>Fila de espera, classificação por urgência, cadastro, agendamento, remanejamento, faltas, arquivos e visualização pública de horários.</p>
+                    </div>
+                    <div class="portfolio-actions">
+                        <button class="btn btn-primary" type="button" data-screen-shortcut="queueSection">Ver fila</button>
+                        <button class="btn btn-secondary" type="button" data-screen-shortcut="appointmentsSection">Ver horários</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="queueSection" class="screen-section hidden">
+                <div class="section-header">
+                    <div>
+                        <h2>Fila de Espera</h2>
+                        <p>Gerencie inscrições, urgências e status de atendimento.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <input type="text" id="searchQueueInput" placeholder="Buscar por nome..." />
+                    <div class="filter-menu" id="queueUrgencyMenu" aria-label="Filtro de urgência">
+                        <button class="filter-btn active" type="button" data-action="set-queue-urgency" data-filter="">Todos</button>
+                        <button class="filter-btn" type="button" data-action="set-queue-urgency" data-filter="Sim">Urgentes</button>
+                        <button class="filter-btn" type="button" data-action="set-queue-urgency" data-filter="Não">Não urgentes</button>
+                    </div>
+
+                    <select id="originFilter">
+                        <option value="">Todas as origens</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Clínica-escola">Clínica-escola</option>
+                        <option value="Atendimento">Atendimento</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Status</th>
+                                <th>WhatsApp</th>
+                                <th>Idade</th>
+                                <th>Origem</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queueTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="patientsSection" class="screen-section hidden">
+                <div class="section-header">
+                    <div>
+                        <h2>Pacientes Confirmados</h2>
+                    <p>Pacientes agendados por semana. Clique no nome para abrir o fichário.</p>
+                    </div>
+                </div>
+
+                <div class="patients-tabs">
+                    <button class="tab-btn active" data-tab="allPatients">TODOS</button>
+                    <button class="tab-btn" data-tab="mondayPatients">SEGUNDA-FEIRA</button>
+                    <button class="tab-btn" data-tab="tuesdayPatients">TERÇA-FEIRA</button>
+                    <button class="tab-btn" data-tab="wednesdayPatients">QUARTA-FEIRA</button>
+                    <button class="tab-btn" data-tab="thursdayPatients">QUINTA-FEIRA</button>
+                    <button class="tab-btn" data-tab="fridayPatients">SEXTA-FEIRA</button>
+                </div>
+
+                <div class="patients-content">
+                    <div id="allPatients" class="tab-content active">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Horário</th>
+                                        <th>Faltas</th>
+                                        <th>Origem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allPatientsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="mondayPatients" class="tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Horário</th>
+                                        <th>Faltas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mondayTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="tuesdayPatients" class="tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Horário</th>
+                                        <th>Faltas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tuesdayTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="wednesdayPatients" class="tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Horário</th>
+                                        <th>Faltas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="wednesdayTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="thursdayPatients" class="tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Horário</th>
+                                        <th>Faltas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="thursdayTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="fridayPatients" class="tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Horário</th>
+                                        <th>Faltas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fridayTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="patientProfileSection" class="screen-section hidden">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div>
+                            <h2 id="profileName"></h2>
+                            <p id="profileStatusText" class="status-info"></p>
+                        </div>
+
+                        <div class="profile-actions">
+                            <button class="btn btn-primary" id="editPatientBtn" data-action="edit-patient">Editar</button>
+                            <button class="btn btn-primary hidden" id="schedulePatientBtn" data-action="schedule-patient">Agendar Paciente</button>
+                            <button class="btn btn-warning hidden" id="patientAbsenceBtn" data-action="show-absence-modal">Falta</button>
+                            <button class="btn btn-warning" id="notConfirmedBtn" data-action="show-not-confirmed">Não Confirmado</button>
+                            <button class="btn btn-warning hidden" id="noResponseBtn" data-action="mark-no-response">Não Respondeu</button>
+                            <button class="btn btn-danger hidden" id="cancelPatientBtn" data-action="cancel-patient">Cancelou</button>
+                            <button class="btn btn-secondary" data-action="go-to-patients">Voltar</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-grid">
+                        <div><strong>WhatsApp</strong><p id="profileWhatsapp"></p></div>
+                        <div><strong>Idade</strong><p id="profileAge"></p></div>
+                        <div><strong>Data de nascimento</strong><p id="profileBirthDate"></p></div>
+                        <div><strong>Origem</strong><p id="profileOrigin"></p></div>
+                        <div><strong>Urgente</strong><p id="profileUrgent"></p></div>
+                        <div><strong>Aluno</strong><p id="profileStudent"></p></div>
+                        <div><strong>Melhor horário</strong><p id="profilePreferred"></p></div>
+                        <div><strong>Faltas</strong><p id="profileAbsences"></p></div>
+                        <div><strong>Data de inscrição</strong><p id="profileRegistrationDate"></p></div>
+                        <div><strong>Atualizado em</strong><p id="profileUpdatedAt"></p></div>
+                        <div class="profile-description"><strong>Observações</strong><p id="profileDescription"></p></div>
+                        <div class="profile-description"><strong>Dados acadêmicos</strong><p id="profileStudentDetails"></p></div>
+                        <div class="profile-description"><strong>Histórico de faltas</strong><ul id="profileAbsenceList" class="absence-list"></ul></div>
+                        <div class="profile-description"><strong>Histórico de arquivo/cancelamento</strong><ul id="profileArchiveList" class="absence-list"></ul></div>
+                    </div>
+                </div>
+
+                <div id="absenceModal" class="modal hidden">
+                    <div class="modal-content">
+                        <h3>Registrar falta</h3>
+                        <label for="absenceReason">Motivo da falta</label>
+                        <textarea id="absenceReason" rows="4" placeholder="Escreva a justificativa da falta"></textarea>
+                        <label for="absenceSignature">Assinatura de quem arquivou</label>
+                        <input type="text" id="absenceSignature" placeholder="Nome de quem arquivou, se for a 3ª falta" />
+                        <div class="modal-actions">
+                            <button class="btn btn-warning" data-action="register-absence">Salvar falta</button>
+                            <button class="btn btn-secondary" data-action="close-absence-modal">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="notConfirmedModal" class="modal hidden">
+                    <div class="modal-content">
+                        <h3 id="notConfirmedTitle">Enviar para arquivos?</h3>
+                        <p>Informe o detalhe do motivo.</p>
+                        <label for="notConfirmedReason">Motivo</label>
+                        <textarea id="notConfirmedReason" rows="4" placeholder="Escreva o motivo"></textarea>
+                        <label for="notConfirmedSignature">Assinatura de quem arquivou</label>
+                        <input type="text" id="notConfirmedSignature" placeholder="Nome de quem arquivou" />
+                        <div class="modal-actions">
+                            <button class="btn btn-danger" data-action="mark-not-confirmed">Confirmar</button>
+                            <button class="btn btn-secondary" data-action="close-not-confirmed">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cancelPatientModal" class="modal hidden">
+                    <div class="modal-content">
+                        <h3>Cancelar paciente</h3>
+                        <p>Informe o motivo do cancelamento.</p>
+                        <label for="cancelPatientReason">Motivo</label>
+                        <textarea id="cancelPatientReason" rows="4" placeholder="Escreva o motivo"></textarea>
+                        <label for="cancelPatientSignature">Assinatura de quem arquivou</label>
+                        <input type="text" id="cancelPatientSignature" placeholder="Nome de quem arquivou" />
+                        <div class="modal-actions">
+                            <button class="btn btn-danger" data-action="confirm-cancel-patient">Confirmar</button>
+                            <button class="btn btn-secondary" data-action="close-cancel-patient">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="archivesSection" class="screen-section hidden">
+                <div class="section-header">
+                    <div>
+                        <h2>Arquivos</h2>
+                        <p>Pacientes arquivados. Clique no nome para ver o prontuário (somente leitura).</p>
+                    </div>
+                </div>
+
+                <div class="table-container" id="archivesTableContainer">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Motivo</th>
+                                <th>Origem</th>
+                                <th>Assinatura</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody id="archivesTable"></tbody>
+                    </table>
+                </div>
+
+                <div id="archivedProfileSection" class="hidden">
+                    <div class="profile-card">
+                        <button class="btn btn-secondary" data-action="close-archived-profile">Voltar</button>
+                        <div class="profile-grid">
+                            <div><strong>Nome</strong><p id="archivedProfileName"></p></div>
+                            <div><strong>WhatsApp</strong><p id="archivedProfileWhatsapp"></p></div>
+                            <div><strong>Idade</strong><p id="archivedProfileAge"></p></div>
+                            <div><strong>Data de nascimento</strong><p id="archivedProfileBirthDate"></p></div>
+                            <div><strong>Origem</strong><p id="archivedProfileOrigin"></p></div>
+                            <div><strong>Urgente</strong><p id="archivedProfileUrgent"></p></div>
+                            <div><strong>Faltas</strong><p id="archivedProfileAbsences"></p></div>
+                            <div class="profile-description"><strong>Observações</strong><p id="archivedProfileDescription"></p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="doctorsSection" class="screen-section hidden">
+                <div class="section-header">
+                    <div>
+                        <h2>Psicoterapeutas</h2>
+                        <p>Clique no nome para ver os pacientes atendidos.</p>
+                    </div>
+                </div>
+
+                <div id="doctorsList" class="doctors-list"></div>
+            </section>
+
+            <section id="aboutDemoSection" class="screen-section hidden">
+                <div class="form-card about-demo">
+                    <h2>Sobre esta demo</h2>
+                    <p>Esta versão foi preparada para apresentação em portfólio. Ela replica o fluxo do sistema real, mas não usa servidor, banco de dados, variáveis de ambiente nem dados de pacientes reais.</p>
+
+                    <div class="about-demo-grid">
+                        <div>
+                            <strong>O que ela mostra</strong>
+                            <p>Gestão de fila, triagem por urgência, pacientes confirmados, agenda semanal, remanejamento, faltas, arquivos e exportação.</p>
+                        </div>
+                        <div>
+                            <strong>Como os dados funcionam</strong>
+                            <p>As informações fictícias são carregadas no primeiro acesso e persistidas no localStorage do navegador.</p>
+                        </div>
+                        <div>
+                            <strong>Por que o código real é privado</strong>
+                            <p>O projeto original representa um sistema interno de atendimento e precisa preservar regras, dados e superfície de segurança.</p>
+                        </div>
+                    </div>
+
+                    <div class="demo-credentials">
+                        <span><strong>Admin:</strong> admin / admin123</span>
+                        <span><strong>Estagiário:</strong> estagiario / demo123</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="registerSection" class="screen-section hidden">
+                <div class="form-card">
+                    <h2 id="formTitle">Novo Cadastro</h2>
+
+                    <form id="patientForm">
+                        <input type="hidden" id="editingId" />
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="patientName">Nome completo</label>
+                                <input type="text" id="patientName" pattern="[A-Za-zÀ-ÖØ-öø-ÿ' .-]{2,120}" maxlength="120" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="patientWhatsapp">WhatsApp</label>
+                                <input type="tel" id="patientWhatsapp" placeholder="Ex: (92) 9 84821948" pattern="[0-9()+ -]{8,20}" maxlength="20" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="patientAge">Idade</label>
+                                <input type="number" id="patientAge" min="0" max="120" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="patientBirthDate">Data de nascimento</label>
+                                <input type="date" id="patientBirthDate" />
+                            </div>
+                            <div class="form-group">
+                                <label for="isStudent">É aluno?</label>
+                                <select id="isStudent" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Sim">Sim</option>
+                                    <option value="Não">Não</option>
+                                </select>
+                            </div>
+                            <div class="form-group student-field">
+                                <label for="studentCourse">Curso</label>
+                                <input type="text" id="studentCourse" maxlength="80" disabled />
+                            </div>
+                            <div class="form-group student-field">
+                                <label for="studentShift">Turno</label>
+                                <select id="studentShift" disabled>
+                                    <option value="">Selecione</option>
+                                    <option value="Manhã">Manhã</option>
+                                    <option value="Tarde">Tarde</option>
+                                    <option value="Noite">Noite</option>
+                                </select>
+                            </div>
+                            <div class="form-group student-field">
+                                <label for="studentClass">Turma</label>
+                                <input type="text" id="studentClass" maxlength="40" disabled />
+                            </div>
+                            <div class="form-group student-field">
+                                <label for="studentPeriod">Período</label>
+                                <input type="text" id="studentPeriod" maxlength="40" disabled />
+                            </div>
+                            <div class="form-group student-field">
+                                <label for="studentRoom">Sala</label>
+                                <input type="text" id="studentRoom" maxlength="40" disabled />
+                            </div>
+                            <div class="form-group">
+                                <label for="origin">Origem da inscrição</label>
+                                <select id="origin" required>
+                                    <option value="">Selecione</option>
+                                    <option value="WhatsApp">WhatsApp</option>
+                                    <option value="Clínica-escola">Clínica-escola</option>
+                                    <option value="Atendimento">Atendimento</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="registrationDate">Data de inscrição</label>
+                                <input type="date" id="registrationDate" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="urgent">É urgente?</label>
+                                <select id="urgent" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Sim">Sim</option>
+                                    <option value="Não">Não</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bestDay">Melhor dia da semana</label>
+                                <select id="bestDay" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Segunda-feira">Segunda-feira</option>
+                                    <option value="Terça-feira">Terça-feira</option>
+                                    <option value="Quarta-feira">Quarta-feira</option>
+                                    <option value="Quinta-feira">Quinta-feira</option>
+                                    <option value="Sexta-feira">Sexta-feira</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <span class="field-label">Melhor horário</span>
+                                <div class="checkbox-group" aria-label="Melhor horário">
+                                    <label><input type="checkbox" name="preferredTime" value="Manhã" /> Manhã</label>
+                                    <label><input type="checkbox" name="preferredTime" value="Tarde" /> Tarde</label>
+                                    <label><input type="checkbox" name="preferredTime" value="Noite" /> Noite</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Descrição / Observações</label>
+                            <textarea id="description" rows="5" placeholder="Descreva informações importantes sobre o caso..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Salvar Cadastro</button>
+                            <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancelar Edição</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="scheduleSection" class="screen-section hidden">
+                <div class="form-card">
+                    <h2>Agendar Paciente</h2>
+                    <p class="section-description">Cadastre o atendimento do paciente em um horário disponível.</p>
+
+                    <form id="appointmentForm">
+                        <input type="hidden" id="appointmentEditingId" />
+                        <input type="hidden" id="appointmentPatientId" />
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="appointmentDay">Dia da semana</label>
+                                <select id="appointmentDay" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Segunda">Segunda-feira</option>
+                                    <option value="Terça">Terça-feira</option>
+                                    <option value="Quarta">Quarta-feira</option>
+                                    <option value="Quinta">Quinta-feira</option>
+                                    <option value="Sexta">Sexta-feira</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Horário</label>
+                                <select id="appointmentTime" required>
+                                    <option value="">Selecione</option>
+                                    <option value="08:00">08:00</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="20:00">20:00</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentType">Sala</label>
+                                <select id="appointmentType" required>
+                                    <option value="">Selecione</option>
+                                    <option value="SL Adulto">SL Adulto</option>
+                                    <option value="SL Infantil">SL Infantil</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="therapistName">Psicoterapeuta</label>
+                                <select id="therapistName" required>
+                                    <option value="">Selecione</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentPatient">Paciente</label>
+                                <input type="text" id="appointmentPatient" placeholder="Selecione um paciente pela fila" readonly required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentObservation">Observação</label>
+                            <textarea id="appointmentObservation" rows="4" readonly></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Salvar Atendimento</button>
+                            <button type="button" id="cancelAppointmentEditBtn" class="btn btn-secondary hidden">Cancelar Edição</button>
+                        </div>
+                    </form>
+                </div>
+
+            </section>
+
+            <section id="appointmentsSection" class="screen-section hidden">
+                <div class="table-container appointments-container">
+                    <div class="appointments-toolbar">
+                        <div>
+                            <h2>Horários Semanais</h2>
+                            <p class="section-description">Clique no nome do paciente para registrar falta.</p>
+                        </div>
+
+                        <div class="export-actions">
+                            <button class="btn btn-secondary active" id="showFullScheduleBtn" type="button">Semana</button>
+                            <button class="btn btn-secondary" id="showTodayScheduleBtn" type="button">Hoje</button>
+                            <button class="btn btn-secondary" id="exportSchedulePdfBtn" type="button">Baixar PDF</button>
+                            <button class="btn btn-secondary" id="exportScheduleDocxBtn" type="button">Baixar DOCX</button>
+                        </div>
+                    </div>
+                    <div id="rescheduleQueue" class="reschedule-queue hidden"></div>
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Horário / Sala</th>
+                                <th>Segunda</th>
+                                <th>Terça</th>
+                                <th>Quarta</th>
+                                <th>Quinta</th>
+                                <th>Sexta</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTable"></tbody>
+                    </table>
+                </div>
+
+                <div id="appointmentActionsModal" class="modal hidden">
+                    <div class="modal-content appointment-actions-box">
+                        <h3>Ações do Atendimento</h3>
+                        <p id="appointmentActionsDoctor"></p>
+                        <strong id="appointmentActionsPatient"></strong>
+                        <span id="appointmentActionsMeta"></span>
+                        <span id="appointmentActionsAbsences"></span>
+
+                        <div class="modal-actions">
+                            <button class="btn btn-primary" id="appointmentActionsRescheduleBtn" type="button">Remanejar</button>
+                            <button class="btn btn-warning" id="appointmentActionsAbsenceBtn" type="button">Faltou</button>
+                            <button class="btn btn-secondary" id="appointmentActionsCloseBtn" type="button">Fechar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="rescheduleModal" class="modal hidden">
+                    <div class="modal-content reschedule-modal-content">
+                        <h3>Remanejar atendimento</h3>
+                        <p id="reschedulePatientInfo"></p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="rescheduleDay">Dia</label>
+                                <select id="rescheduleDay">
+                                    <option value="">Selecione</option>
+                                    <option value="Segunda">Segunda-feira</option>
+                                    <option value="Terça">Terça-feira</option>
+                                    <option value="Quarta">Quarta-feira</option>
+                                    <option value="Quinta">Quinta-feira</option>
+                                    <option value="Sexta">Sexta-feira</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rescheduleTime">Horário</label>
+                                <select id="rescheduleTime">
+                                    <option value="">Selecione</option>
+                                    <option value="08:00">08:00</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="20:00">20:00</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rescheduleRoom">Sala</label>
+                                <select id="rescheduleRoom">
+                                    <option value="">Selecione</option>
+                                    <option value="SL Adulto">SL Adulto</option>
+                                    <option value="SL Infantil">SL Infantil</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="rescheduleConflict" class="reschedule-conflict hidden"></div>
+
+                        <div class="modal-actions reschedule-actions">
+                            <button class="btn btn-primary" id="confirmRescheduleMoveBtn" type="button">Mover</button>
+                            <button class="btn btn-warning hidden" id="confirmRescheduleSwapBtn" type="button">Trocar horários</button>
+                            <button class="btn btn-danger hidden" id="confirmRescheduleHoldBtn" type="button">Mover e deixar aguardando</button>
+                            <button class="btn btn-secondary" id="closeRescheduleModalBtn" type="button">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="appointmentAbsenceModal" class="modal hidden">
+                    <div class="modal-content">
+                        <h3>Registrar falta</h3>
+                        <label for="appointmentAbsenceReason">Justificativa</label>
+                        <textarea id="appointmentAbsenceReason" rows="4" placeholder="Escreva a justificativa da falta"></textarea>
+                        <label for="appointmentAbsenceSignature">Assinatura de quem arquivou</label>
+                        <input type="text" id="appointmentAbsenceSignature" placeholder="Nome de quem arquivou, se for a 3ª falta" />
+                        <div class="modal-actions">
+                            <button class="btn btn-warning" data-action="confirm-appointment-absence">Salvar falta</button>
+                            <button class="btn btn-secondary" data-action="close-appointment-absence">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

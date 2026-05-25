@@ -1,0 +1,210 @@
+.app-screen {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+.sidebar {
+  background: var(--bg);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  bottom: 0;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  left: 0;
+  min-height: 100vh;
+  padding: 24px;
+  position: fixed;
+  top: 0;
+  transition: width 0.24s ease, padding 0.24s ease;
+  width: 260px;
+  z-index: 100;
+}
+
+.sidebar-overlay {
+  background: rgba(20, 49, 63, 0.45);
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  transition: opacity 0.2s ease;
+  z-index: 80;
+}
+
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+  width: 212px;
+}
+
+.sidebar-content > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.sidebar p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.admin-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.sidebar-toggle {
+  align-items: center;
+  background: var(--accent);
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(5, 102, 141, 0.24);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  font-size: 26px;
+  font-weight: 800;
+  height: 42px;
+  justify-content: center;
+  line-height: 1;
+  position: absolute;
+  right: -21px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background 0.2s ease, transform 0.2s ease;
+  width: 42px;
+  z-index: 120;
+}
+
+.sidebar-toggle:hover {
+  background: #fff46a;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.content {
+  background: #f7f7f9;
+  flex: 1;
+  margin-left: 260px;
+  overflow-x: auto;
+  padding: 28px;
+  transition: margin-left 0.24s ease;
+}
+
+.app-screen.sidebar-collapsed .sidebar {
+  padding-left: 10px;
+  padding-right: 10px;
+  width: 34px;
+}
+
+.app-screen.sidebar-collapsed .sidebar-content {
+  opacity: 0;
+  visibility: hidden;
+  width: 0;
+}
+
+.app-screen.sidebar-collapsed .content {
+  margin-left: 34px;
+}
+
+.app-screen.public-schedule-mode .content {
+  margin-left: 0;
+}
+
+.app-screen.public-schedule-mode .topbar {
+  border-radius: 0;
+  margin: -28px -28px 24px;
+}
+
+body[data-role="public"] #appointmentActionsModal,
+body[data-role="public"] #rescheduleModal,
+body[data-role="public"] #appointmentAbsenceModal,
+body[data-role="public"] #rescheduleQueue,
+body[data-role="public"] #exportSchedulePdfBtn,
+body[data-role="public"] #exportScheduleDocxBtn {
+  display: none !important;
+}
+
+.topbar {
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 24px;
+}
+
+.mobile-menu-btn {
+  align-items: center;
+  background: var(--primary);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  display: none;
+  flex: 0 0 44px;
+  flex-direction: column;
+  gap: 5px;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.mobile-menu-btn span {
+  background: #ffffff;
+  border-radius: 999px;
+  display: block;
+  height: 2px;
+  width: 20px;
+}
+
+.topbar h1 {
+  margin-bottom: 6px;
+}
+
+.topbar p,
+.section-description {
+  color: var(--muted);
+}
+
+.section-description {
+  margin-bottom: 22px;
+  margin-top: -12px;
+}
+
+.section-header {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.section-header h2 {
+  margin-bottom: 4px;
+}
