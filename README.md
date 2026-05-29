@@ -1,5 +1,7 @@
 # Sis Clínica Demo
 
+![Sis Clínica Banner](./sis-banner.png)
+
 > Sistema de gestão clínica interativo - Versão estática e responsiva
 
 <div align="center">
